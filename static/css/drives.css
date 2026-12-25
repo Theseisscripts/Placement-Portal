@@ -1,0 +1,107 @@
+/* Drives UI stylesheet - styles for templates/admin/drives.html
+    Provides lightweight, responsive styling to restore layout and visuals.
+*/
+
+:root{
+   --primary: #6366f1;
+   --accent: #ec4899;
+   --glass-bg: rgba(255,255,255,0.9);
+   --glass-border: rgba(0,0,0,0.06);
+   --muted: #6b7280;
+}
+
+/* Floating animated elements */
+.floating-elements{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.floating-element{position:absolute;border-radius:50%;opacity:.06;filter:blur(18px)}
+.element-1{width:220px;height:220px;left:-60px;top:30px;background:linear-gradient(135deg,var(--primary),var(--accent))}
+.element-2{width:160px;height:160px;right:10%;top:120px;background:linear-gradient(135deg,#60a5fa,#7c3aed)}
+.element-3{width:120px;height:120px;left:60%;bottom:40px;background:linear-gradient(135deg,#34d399,#06b6d4)}
+
+/* Creative header */
+.creative-header{display:flex;justify-content:space-between;align-items:center;background:var(--glass-bg);border:1px solid var(--glass-border);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.05)}
+.header-content{display:flex;gap:16px;align-items:center}
+.header-icon{width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-size:1.6rem}
+.header-text h1{margin:0;font-size:1.6rem}
+.header-subtitle{margin:0;color:var(--muted)}
+.header-stats-badge{display:flex;align-items:center;gap:12px}
+.stat-badge-item{display:flex;flex-direction:column;align-items:center}
+.badge-number{font-weight:700;font-size:1.1rem}
+.badge-label{color:var(--muted);font-size:.8rem}
+
+/* Stats cards */
+.stats-card{border-radius:12px;padding:16px;color:#fff;overflow:hidden}
+.stats-card .stats-card-inner{display:flex;align-items:center;gap:12px}
+.stats-icon{width:56px;height:56px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.08)}
+.stats-number{font-size:1.4rem;font-weight:700}
+.card-primary{background:linear-gradient(135deg,var(--primary),#4f46e5)}
+.card-success{background:linear-gradient(135deg,#10b981,#059669)}
+.card-warning{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.card-info{background:linear-gradient(135deg,#06b6d4,#0891b2)}
+
+/* Main creative card */
+.creative-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;padding:0;box-shadow:0 8px 26px rgba(15,23,42,0.04);overflow:hidden}
+.creative-card-header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid rgba(0,0,0,0.03)}
+.header-left{display:flex;gap:12px;align-items:center}
+.search-box{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff;border-radius:8px;border:1px solid rgba(0,0,0,0.04)}
+.search-box input{border:0;outline:0;background:transparent}
+.filter-btn{margin-left:10px;padding:8px 12px;border-radius:8px;border:1px solid rgba(0,0,0,0.04);background:#fff}
+
+.creative-card-body{padding:18px}
+.table-container{overflow:auto}
+.table-custom{width:100%;border-collapse:collapse}
+.table-custom thead th{background:transparent;color:var(--muted);font-weight:600;border-bottom:1px solid rgba(0,0,0,0.06);padding:12px}
+.table-custom tbody td{padding:12px;vertical-align:middle;border-bottom:1px solid rgba(0,0,0,0.04)}
+
+.company-cell{display:flex;gap:10px;align-items:center}
+.company-avatar{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.company-info small{display:block;color:var(--muted)}
+
+.id-badge{background:rgba(0,0,0,0.04);padding:6px 8px;border-radius:6px}
+.package-chip,.location-chip,.cgpa-chip{background:rgba(0,0,0,0.03);padding:6px 8px;border-radius:8px;color:var(--muted)}
+.date-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,0.03)}
+
+.branches-dropdown{position:relative}
+.branches-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;background:rgba(0,0,0,0.03);cursor:pointer}
+.branches-tooltip{position:absolute;left:0;top:calc(100% + 8px);min-width:160px;background:#fff;border:1px solid rgba(0,0,0,0.06);padding:10px;border-radius:8px;box-shadow:0 8px 20px rgba(15,23,42,0.06);display:none;z-index:50}
+.branches-tooltip .branch-tag{display:inline-block;background:rgba(0,0,0,0.04);padding:6px 8px;border-radius:6px;margin:4px;color:var(--muted)}
+.branches-tooltip.show{display:block}
+
+.status-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;font-weight:600}
+.status-chip .status-indicator{width:10px;height:10px;border-radius:50%;display:inline-block}
+.status-chip.pending{background:rgba(250,204,21,0.12);color:#92400e}
+.status-chip.approved{background:rgba(16,185,129,0.12);color:#064e3b}
+.status-chip.closed{background:rgba(14,165,233,0.08);color:#075985}
+
+.action-menu{display:flex;gap:6px}
+.action-icon{background:transparent;border:0;padding:8px;border-radius:8px;cursor:pointer}
+.action-icon.approve{color:#10b981}
+.action-icon.reject{color:#ef4444}
+.action-icon.close{color:#64748b}
+.action-icon.view{color:#374151}
+
+.creative-card-footer{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-top:1px solid rgba(0,0,0,0.04)}
+.pagination-info{color:var(--muted)}
+.page-btn{border:1px solid rgba(0,0,0,0.06);background:#fff;padding:6px 10px;border-radius:8px}
+.page-btn.active{background:linear-gradient(90deg,var(--primary),var(--accent));color:#fff;border:0}
+
+.empty-state{display:flex;flex-direction:column;align-items:center;padding:40px;color:var(--muted)}
+
+/* Modal tweaks */
+.creative-modal .modal-header{background:transparent;border-bottom:0}
+
+/* Accessibility helpers */
+.branches-chip:focus{outline:2px solid rgba(99,102,241,0.18);outline-offset:2px}
+
+/* Small screens */
+@media (max-width:768px){
+   .creative-header{flex-direction:column;align-items:flex-start;gap:12px}
+   .header-stats-badge{width:100%;display:flex;justify-content:flex-start;gap:18px}
+   .table-custom thead{display:none}
+   .table-custom tbody td{display:block;padding:10px}
+   .company-cell{align-items:flex-start}
+}
+
+/* Inline helper for forms inside action menu */
+.action-menu form.d-inline{display:inline}
+
+/* End drives.css */

@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Drive Details{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-4">
+    <div class="glass-card futuristic-card mb-4" data-aos="fade-up">
+        <div class="card-header-gradient-secondary">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h3 class="mb-0">{{ drive.job_title }}</h3>
+                    <div class="company-badge">
+                        <div class="company-mini-avatar">{{ drive.company.company_name[0]|upper }}</div>
+                        <span>{{ drive.company.company_name }}</span>
+                    </div>
+                </div>
+                <div>
+                    <span class="status-badge-futuristic {{ drive.status }}">{{ drive.status|title }}</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-body-futuristic">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h5 class="section-subtitle">Job Description</h5>
+                    <p>{{ drive.job_description }}</p>
+
+                    <div class="drive-metrics-grid mt-3">
+                        <div class="metric-card">
+                            <div class="metric-content">
+                                <span class="metric-label">Package</span>
+                                <span class="metric-value">{{ drive.package }} LPA</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-content">
+                                <span class="metric-label">Location</span>
+                                <span class="metric-value">{{ drive.location }}</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-content">
+                                <span class="metric-label">Min CGPA</span>
+                                <span class="metric-value">{{ drive.min_cgpa }}</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-content">
+                                <span class="metric-label">Deadline</span>
+                                <span class="metric-value">{{ drive.application_deadline.strftime('%d %b, %Y') if drive.application_deadline else 'N/A' }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="branches-section mt-3">
+                        <h6 class="section-subtitle">Allowed Branches</h6>
+                        <div class="branches-container">
+                            {% if drive.allowed_branches %}
+                                {% set branches = drive.allowed_branches %}
+                                {% if branches is string %}
+                                    {% set branch_list = branches.split(',') %}
+                                {% else %}
+                                    {% set branch_list = branches %}
+                                {% endif %}
+                                {% for branch in branch_list %}
+                                <span class="branch-tag-large">{{ branch.strip() }}</span>
+                                {% endfor %}
+                            {% else %}
+                                <span>No specific branches</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="company-info-sidebar">
+                        <h6 class="sidebar-title">Company Information</h6>
+                        <div class="company-detail-item">
+                            <span class="detail-label">Company</span>
+                            <span class="detail-value">{{ drive.company.company_name }}</span>
+                        </div>
+                        <div class="company-detail-item">
+                            <span class="detail-label">Website</span>
+                            <span class="detail-value">
+                                {% if drive.company.website %}
+                                <a href="{{ drive.company.website }}" target="_blank">Visit Website</a>
+                                {% else %}
+                                Not provided
+                                {% endif %}
+                            </span>
+                        </div>
+
+                        <div class="drive-actions-sidebar mt-4">
+                            {% if current_user.role == 'student' %}
+                                {% if already_applied %}
+                                    <button class="btn-sidebar success w-100" disabled>Already Applied</button>
+                                {% elif drive.application_deadline and drive.application_deadline < now %}
+                                    <button class="btn-sidebar" disabled>Application Closed</button>
+                                {% else %}
+                                    <a href="{{ url_for('apply_drive', drive_id=drive.id) }}" class="btn-sidebar primary w-100">Apply Now</a>
+                                {% endif %}
+                            {% elif current_user.role == 'company' %}
+                                {% if drive.company.user_id == current_user.id %}
+                                    <a href="{{ url_for('edit_drive', drive_id=drive.id) }}" class="btn-sidebar primary w-100">Edit Drive</a>
+                                {% endif %}
+                            {% elif current_user.role == 'admin' %}
+                                <a href="{{ url_for('admin_view_drive', drive_id=drive.id) }}" class="btn-sidebar primary w-100">Manage Drive</a>
+                            {% endif %}
+                        </div>
+
+                        {% if applications %}
+                        <div class="mt-4">
+                            <h6 class="sidebar-title">Applications ({{ applications|length }})</h6>
+                            <ul class="list-unstyled">
+                                {% for app in applications %}
+                                <li>{{ app.student.full_name }} - <span class="status-chip {{ app.status }}">{{ app.status }}</span></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
